@@ -146,6 +146,15 @@ const CONFIG_SERVICES = [
     enableMessageEdit: true
   },
   {
+    name: 'cycfd',
+    displayName: '嘉義消防出勤',
+    url: 'https://cycfb.cyhg.gov.tw/DisasterPrevent.aspx?n=5F10482409025004&sms=ED4E0CDDC2EA92E6',
+    enabled: true,
+    messageThreadId: 615148,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
     name: 'fa',
     displayName: '農業部漁業署',
     url: 'https://www.fa.gov.tw/list.php?theme=Ship_notice',
