@@ -158,7 +158,7 @@ const CONFIG_SERVICES = [
     name: 'tyfd',
     displayName: '桃園消防出勤',
     url: 'https://www.tyfd.gov.tw/cht/index.php?act=caselist',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666059,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -167,7 +167,7 @@ const CONFIG_SERVICES = [
     name: 'hcfd',
     displayName: '新竹市消防出勤',
     url: 'https://119.hcfd.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666060,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -176,7 +176,7 @@ const CONFIG_SERVICES = [
     name: 'mlfd',
     displayName: '苗栗消防出勤',
     url: 'https://119mlfire.mlfd.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666061,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -185,7 +185,7 @@ const CONFIG_SERVICES = [
     name: 'ntfd',
     displayName: '南投消防出勤',
     url: 'https://www.ntfd.gov.tw/index.php?act=caselist',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666062,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -194,7 +194,7 @@ const CONFIG_SERVICES = [
     name: 'ylfd',
     displayName: '雲林消防出勤',
     url: 'https://119.ylfire.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666063,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -203,7 +203,7 @@ const CONFIG_SERVICES = [
     name: 'cyfd',
     displayName: '嘉義市消防出勤',
     url: 'https://cyfd.chiayi.gov.tw/DisasterPrevent.aspx?n=12579&sms=0',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666064,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -212,7 +212,7 @@ const CONFIG_SERVICES = [
     name: 'ptfd',
     displayName: '屏東消防出勤',
     url: 'https://ptloc119.ptfire.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666065,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -221,7 +221,7 @@ const CONFIG_SERVICES = [
     name: 'ilfd',
     displayName: '宜蘭消防出勤',
     url: 'https://nfa119.e-land.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666066,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -230,7 +230,7 @@ const CONFIG_SERVICES = [
     name: 'klfd',
     displayName: '基隆消防出勤',
     url: 'https://klc-dt.klfd.klcg.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666067,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -239,7 +239,7 @@ const CONFIG_SERVICES = [
     name: 'ttfd',
     displayName: '臺東消防出勤',
     url: 'https://dt.ttfd.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666068,
     pruneSeparator: '_',
     enableMessageEdit: true
@@ -248,7 +248,7 @@ const CONFIG_SERVICES = [
     name: 'phfd',
     displayName: '澎湖消防出勤',
     url: 'https://119dts.phfd.gov.tw/DTS/caselist/html',
-    enabled: false,
+    enabled: true,
     messageThreadId: 666069,
     pruneSeparator: '_',
     enableMessageEdit: true
