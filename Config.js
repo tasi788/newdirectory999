@@ -155,6 +155,105 @@ const CONFIG_SERVICES = [
     enableMessageEdit: true
   },
   {
+    name: 'tyfd',
+    displayName: '桃園消防出勤',
+    url: 'https://www.tyfd.gov.tw/cht/index.php?act=caselist',
+    enabled: false,
+    messageThreadId: 666059,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'hcfd',
+    displayName: '新竹市消防出勤',
+    url: 'https://119.hcfd.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666060,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'mlfd',
+    displayName: '苗栗消防出勤',
+    url: 'https://119mlfire.mlfd.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666061,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'ntfd',
+    displayName: '南投消防出勤',
+    url: 'https://www.ntfd.gov.tw/index.php?act=caselist',
+    enabled: false,
+    messageThreadId: 666062,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'ylfd',
+    displayName: '雲林消防出勤',
+    url: 'https://119.ylfire.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666063,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'cyfd',
+    displayName: '嘉義市消防出勤',
+    url: 'https://cyfd.chiayi.gov.tw/DisasterPrevent.aspx?n=12579&sms=0',
+    enabled: false,
+    messageThreadId: 666064,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'ptfd',
+    displayName: '屏東消防出勤',
+    url: 'https://ptloc119.ptfire.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666065,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'ilfd',
+    displayName: '宜蘭消防出勤',
+    url: 'https://nfa119.e-land.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666066,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'klfd',
+    displayName: '基隆消防出勤',
+    url: 'https://klc-dt.klfd.klcg.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666067,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'ttfd',
+    displayName: '臺東消防出勤',
+    url: 'https://dt.ttfd.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666068,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
+    name: 'phfd',
+    displayName: '澎湖消防出勤',
+    url: 'https://119dts.phfd.gov.tw/DTS/caselist/html',
+    enabled: false,
+    messageThreadId: 666069,
+    pruneSeparator: '_',
+    enableMessageEdit: true
+  },
+  {
     name: 'fa',
     displayName: '農業部漁業署',
     url: 'https://www.fa.gov.tw/list.php?theme=Ship_notice',

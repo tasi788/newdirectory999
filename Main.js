@@ -16,7 +16,7 @@ function runFrequentServices() {
   const telegram = new Telegram(CONFIG.TELEGRAM_BOT_TOKEN, CONFIG.TELEGRAM_CHAT_ID);
   
   // List of services that run every 5 minutes
-  const frequentServices = ['tncfd','tccfd','tpcfd','ntpcfd', 'kcfd', 'chfd', 'cycfd'];
+  const frequentServices = ['tncfd','tccfd','tpcfd','ntpcfd', 'kcfd', 'chfd', 'cycfd', ...Object.keys(FIRE_DISPATCH_SOURCES)];
   
   Logger.log('Starting Frequent Services execution');
   
@@ -173,6 +173,10 @@ function getServiceInstance(serviceName) {
     'cycfd': CycfdService,
     'fa': FaService,
   };
+
+  if (FIRE_DISPATCH_SOURCES[serviceName]) {
+    return new FireDispatchService(serviceName);
+  }
 
   const ServiceClass = serviceClasses[serviceName];
   return ServiceClass ? new ServiceClass() : null;
