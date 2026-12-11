@@ -3,37 +3,73 @@ function main() {
   const db = new Database(CONFIG.SHEET_ID);
   const telegram = new Telegram(CONFIG.TELEGRAM_BOT_TOKEN, CONFIG.TELEGRAM_CHAT_ID);
   
+  // 每 5 分鐘的服務交給 runFrequentServices，這裡跳過，避免兩個觸發器同時處理同一批資料
+  const frequentServices = getFrequentServiceNames();
+  
   for (const serviceConfig of CONFIG.SERVICES) {
+    if (frequentServices.includes(serviceConfig.name)) continue;
     processService(serviceConfig, db, telegram);
   }
   
   Logger.log('Main execution completed');
 }
 
-function runFrequentServices() {
-  const CONFIG = getConfig();
-  const db = new Database(CONFIG.SHEET_ID);
-  const telegram = new Telegram(CONFIG.TELEGRAM_BOT_TOKEN, CONFIG.TELEGRAM_CHAT_ID);
-  
-  // List of services that run every 5 minutes
-  const frequentServices = ['tncfd','tccfd','tpcfd','ntpcfd', 'kcfd', 'chfd', 'cycfd', ...Object.keys(FIRE_DISPATCH_SOURCES)];
-  
-  Logger.log('Starting Frequent Services execution');
-  
-  for (const serviceName of frequentServices) {
-    const serviceConfig = CONFIG.SERVICES.find(s => s.name === serviceName);
-    if (!serviceConfig) {
-      Logger.log(`Service config for ${serviceName} not found`);
-      continue;
-    }
-    
-    processService(serviceConfig, db, telegram);
-  }
-  
-  Logger.log('Frequent Services execution completed');
+// List of services that run every 5 minutes
+function getFrequentServiceNames() {
+  return ['tncfd','tccfd','tpcfd','ntpcfd', 'kcfd', 'chfd', 'cycfd', ...Object.keys(FIRE_DISPATCH_SOURCES)];
 }
 
-function processService(serviceConfig, db, telegram) {
+// Apps Script 單次執行上限 6 分鐘，留 1.5 分鐘給最後一個進行中的請求
+const FREQUENT_TIME_BUDGET_MS = 4.5 * 60 * 1000;
+
+function runFrequentServices() {
+  // 上一輪還沒跑完就直接結束，不讓兩輪重疊
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(0)) {
+    Logger.log('Previous runFrequentServices still running, skipping this run');
+    return;
+  }
+  
+  try {
+    const deadline = Date.now() + FREQUENT_TIME_BUDGET_MS;
+    const CONFIG = getConfig();
+    const db = new Database(CONFIG.SHEET_ID);
+    const telegram = new Telegram(CONFIG.TELEGRAM_BOT_TOKEN, CONFIG.TELEGRAM_CHAT_ID);
+    
+    const frequentServices = getFrequentServiceNames();
+    
+    // 從上一輪停下的服務接著跑，時間不夠時排在後面的服務也輪得到
+    const props = PropertiesService.getScriptProperties();
+    const total = frequentServices.length;
+    const startIndex = (parseInt(props.getProperty('FREQUENT_START_INDEX') || '0', 10) || 0) % total;
+    let processed = 0;
+    
+    Logger.log(`Starting Frequent Services execution from index ${startIndex}`);
+    
+    for (; processed < total; processed++) {
+      if (Date.now() > deadline) {
+        Logger.log('Time budget reached, remaining services continue next run');
+        break;
+      }
+      
+      const serviceName = frequentServices[(startIndex + processed) % total];
+      const serviceConfig = CONFIG.SERVICES.find(s => s.name === serviceName);
+      if (!serviceConfig) {
+        Logger.log(`Service config for ${serviceName} not found`);
+        continue;
+      }
+      
+      processService(serviceConfig, db, telegram, deadline);
+    }
+    
+    props.setProperty('FREQUENT_START_INDEX', String((startIndex + processed) % total));
+    Logger.log('Frequent Services execution completed');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function processService(serviceConfig, db, telegram, deadline) {
   if (!serviceConfig.enabled) {
     return;
   }
@@ -73,6 +109,12 @@ function processService(serviceConfig, db, telegram) {
     Logger.log(`${newAnnouncements.length} new announcements for ${serviceConfig.name}`);
     
     for (const announcement of newAnnouncements) {
+      // 超過時間預算就停，沒發出的案件沒寫進資料庫，下一輪會再發
+      if (deadline && Date.now() > deadline) {
+        Logger.log(`Time budget reached in ${serviceConfig.name}, rest continue next run`);
+        break;
+      }
+      
       if (typeof service.fetchDetailContent === 'function') {
         const detailKey = announcement.pageId || announcement.detailUrl || announcement.detailId;
         if (detailKey) {

@@ -2,10 +2,31 @@ class Database {
   constructor(sheetId) {
     this.sheetId = sheetId;
     this.sheet = SpreadsheetApp.openById(sheetId).getSheets()[0];
+    // 每次執行只讀一次整張表，之後的查詢與寫入都用記憶體裡的這份資料
+    this.rows = this.sheet.getDataRange().getValues();
+  }
+
+  findRowIndex(serviceName) {
+    for (let i = 0; i < this.rows.length; i++) {
+      if (this.rows[i][0] === serviceName) {
+        return i + 1;
+      }
+    }
+    return -1;
+  }
+
+  writeServiceRow(serviceName, rowIndex, jsonData) {
+    if (rowIndex > 0) {
+      this.sheet.getRange(rowIndex, 2).setValue(jsonData);
+      this.rows[rowIndex - 1][1] = jsonData;
+    } else {
+      this.sheet.appendRow([serviceName, jsonData]);
+      this.rows.push([serviceName, jsonData]);
+    }
   }
 
   getServiceData(serviceName) {
-    const data = this.sheet.getDataRange().getValues();
+    const data = this.rows;
     
     for (let i = 0; i < data.length; i++) {
       if (data[i][0] === serviceName) {
@@ -22,15 +43,8 @@ class Database {
   }
 
   setServiceData(serviceName, newIds, pruneSeparator) {
-    const data = this.sheet.getDataRange().getValues();
-    let rowIndex = -1;
-    
-    for (let i = 0; i < data.length; i++) {
-      if (data[i][0] === serviceName) {
-        rowIndex = i + 1;
-        break;
-      }
-    }
+    const data = this.rows;
+    const rowIndex = this.findRowIndex(serviceName);
     
     let existingData = {};
     if (rowIndex > 0) {
@@ -80,11 +94,7 @@ class Database {
     
     const jsonData = JSON.stringify(existingData);
     
-    if (rowIndex > 0) {
-      this.sheet.getRange(rowIndex, 2).setValue(jsonData);
-    } else {
-      this.sheet.appendRow([serviceName, jsonData]);
-    }
+    this.writeServiceRow(serviceName, rowIndex, jsonData);
   }
 
   skipService(serviceName, ids) {
@@ -99,15 +109,8 @@ class Database {
   }
 
   skipServiceFreq(serviceName, ids, pruneSeparator) {
-    const data = this.sheet.getDataRange().getValues();
-    let rowIndex = -1;
-    
-    for (let i = 0; i < data.length; i++) {
-      if (data[i][0] === serviceName) {
-        rowIndex = i + 1;
-        break;
-      }
-    }
+    const data = this.rows;
+    const rowIndex = this.findRowIndex(serviceName);
     
     let existingData = {};
     if (rowIndex > 0) {
@@ -172,11 +175,7 @@ class Database {
     
     const jsonData = JSON.stringify(existingData);
     
-    if (rowIndex > 0) {
-      this.sheet.getRange(rowIndex, 2).setValue(jsonData);
-    } else {
-      this.sheet.appendRow([serviceName, jsonData]);
-    }
+    this.writeServiceRow(serviceName, rowIndex, jsonData);
   }
 
   hasId(serviceName, id, pruneSeparator) {
@@ -230,15 +229,8 @@ class Database {
   }
 
   setServiceDataWithMessage(serviceName, id, date, messageId, pruneSeparator) {
-    const data = this.sheet.getDataRange().getValues();
-    let rowIndex = -1;
-    
-    for (let i = 0; i < data.length; i++) {
-      if (data[i][0] === serviceName) {
-        rowIndex = i + 1;
-        break;
-      }
-    }
+    const data = this.rows;
+    const rowIndex = this.findRowIndex(serviceName);
     
     let existingData = {};
     if (rowIndex > 0) {
@@ -289,10 +281,6 @@ class Database {
     
     const jsonData = JSON.stringify(existingData);
     
-    if (rowIndex > 0) {
-      this.sheet.getRange(rowIndex, 2).setValue(jsonData);
-    } else {
-      this.sheet.appendRow([serviceName, jsonData]);
-    }
+    this.writeServiceRow(serviceName, rowIndex, jsonData);
   }
 }
