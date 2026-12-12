@@ -30,6 +30,11 @@ function runFrequentServices() {
     return;
   }
   
+  let props = null;
+  let total = 0;
+  let startIndex = 0;
+  let processed = 0;
+  
   try {
     const deadline = Date.now() + FREQUENT_TIME_BUDGET_MS;
     const CONFIG = getConfig();
@@ -39,10 +44,9 @@ function runFrequentServices() {
     const frequentServices = getFrequentServiceNames();
     
     // 從上一輪停下的服務接著跑，時間不夠時排在後面的服務也輪得到
-    const props = PropertiesService.getScriptProperties();
-    const total = frequentServices.length;
-    const startIndex = (parseInt(props.getProperty('FREQUENT_START_INDEX') || '0', 10) || 0) % total;
-    let processed = 0;
+    props = PropertiesService.getScriptProperties();
+    total = frequentServices.length;
+    startIndex = (parseInt(props.getProperty('FREQUENT_START_INDEX') || '0', 10) || 0) % total;
     
     Logger.log(`Starting Frequent Services execution from index ${startIndex}`);
     
@@ -62,9 +66,15 @@ function runFrequentServices() {
       processService(serviceConfig, db, telegram, deadline);
     }
     
-    props.setProperty('FREQUENT_START_INDEX', String((startIndex + processed) % total));
     Logger.log('Frequent Services execution completed');
   } finally {
+    if (props && total > 0 && processed > 0) {
+      try {
+        props.setProperty('FREQUENT_START_INDEX', String((startIndex + processed) % total));
+      } catch (e) {
+        Logger.log(`Error saving FREQUENT_START_INDEX: ${e.message}`);
+      }
+    }
     lock.releaseLock();
   }
 }

@@ -3,7 +3,7 @@ class Database {
     this.sheetId = sheetId;
     this.sheet = SpreadsheetApp.openById(sheetId).getSheets()[0];
     // 每次執行只讀一次整張表，之後的查詢與寫入都用記憶體裡的這份資料
-    this.rows = this.sheet.getDataRange().getValues();
+    this.rows = this.sheet.getLastRow() === 0 ? [] : this.sheet.getDataRange().getValues();
   }
 
   findRowIndex(serviceName) {
